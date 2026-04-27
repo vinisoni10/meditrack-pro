@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack Pro - Clinic Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f8fafc;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .sidebar {
+            background: white;
+            width: 280px;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            border-right: 1px solid #e2e8f0;
+        }
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        .logo h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-menu { list-style: none; }
+        .nav-item { margin-bottom: 8px; }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: #475569;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .nav-link:hover { background: #f1f5f9; }
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-info h3 { font-size: 2rem; font-weight: 700; color: #1e293b; }
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #667eea;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+        .form-group { margin-bottom: 20px; }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.85rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; font-weight: 600; }
+        tr:hover { background: #f8fafc; }
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .badge-active { background: #dbeafe; color: #1e40af; }
+        .badge-completed { background: #dcfce7; color: #166534; }
+        .badge-pending { background: #fed7aa; color: #92400e; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .close {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #94a3b8;
+        }
+        .close:hover { color: #ef4444; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page { animation: slideIn 0.3s ease-out; }
+        .action-buttons { display: flex; gap: 8px; }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); position: fixed; z-index: 999; }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-hospital-user"></i></div>
+                <div><h2>MediTrack Pro</h2><p>Clinic Management System</p></div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a class="nav-link active" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="patients"><i class="fas fa-users"></i> Patients</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="appointments"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="billing"><i class="fas fa-receipt"></i> Billing</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard-page" class="page">
+                <h2 style="margin-bottom: 20px;">Dashboard Overview</h2>
+                <div class="stats-grid" id="stats-grid"></div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Patients</h3>
+                        <button class="btn btn-primary" onclick="showAddPatientModal()">
+                            <i class="fas fa-plus"></i> Add New Patient
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="recent-patients-table">
+                            <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Phone</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients Page -->
+            <div id="patients-page" class="page" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-users"></i> All Patients</h3>
+                        <button class="btn btn-primary" onclick="showAddPatientModal()">
+                            <i class="fas fa-plus"></i> Register New Patient
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="patients-table">
+                            <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Diagnosis</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Page -->
+            <div id="appointments-page" class="page" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calendar-alt"></i> Appointments</h3>
+                        <button class="btn btn-primary" onclick="showAddAppointmentModal()">
+                            <i class="fas fa-plus"></i> Schedule Appointment
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="appointments-table">
+                            <thead><tr><th>ID</th><th>Patient Name</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Page -->
+            <div id="billing-page" class="page" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-receipt"></i> Generate Bill</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Patient</label>
+                        <select id="bill-patient-select" style="width: 100%; padding: 12px;">
+                            <option value="">Choose a patient...</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateBill()" style="width: 100%;">
+                        <i class="fas fa-file-invoice-dollar"></i> Generate Bill
+                    </button>
+                    <div id="bill-output" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Patient Modal - FIXED with clear SAVE button -->
+    <div id="patient-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Register New Patient</h3>
+                <span class="close" onclick="closeModal('patient-modal')">&times;</span>
+            </div>
+            <form id="patient-form">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="patient-name" placeholder="Enter patient's full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input type="number" id="patient-age" placeholder="Enter age" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <select id="patient-gender" required>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="patient-phone" placeholder="Enter mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="patient-address" rows="2" placeholder="Enter full address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Initial Diagnosis</label>
+};
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY_HERE",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+                    <textarea id="patient-diagnosis" rows="2" placeholder="Enter diagnosis or symptoms"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                    <i class="fas fa-save"></i> SAVE PATIENT
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Appointment Modal -->
+    <div id="appointment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Schedule Appointment</h3>
+                <span class="close" onclick="closeModal('appointment-modal')">&times;</span>
+            </div>
+            <form id="appointment-form">
+                <div class="form-group">
+                    <label>Select Patient *</label>
+                    <select id="appointment-patient" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Doctor Name *</label>
+                    <input type="text" id="appointment-doctor" placeholder="e.g., Dr. Sarah Johnson" required>
+                </div>
+                <div class="form-group">
+                    <label>Appointment Date *</label>
+                    <input type="date" id="appointment-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Time Slot *</label>
+                    <input type="text" id="appointment-time" placeholder="e.g., 10:00 AM - 11:00 AM" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                    <i class="fas fa-check-circle"></i> SCHEDULE APPOINTMENT
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let patients = JSON.parse(localStorage.getItem('patients')) || [];
+        let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+        let nextPatientId = patients.length > 0 ? Math.max(...patients.map(p => p.id)) + 1 : 1;
+        let nextAppointmentId = appointments.length > 0 ? Math.max(...appointments.map(a => a.id)) + 1 : 1;
+
+        function saveData() {
+            localStorage.setItem('patients', JSON.stringify(patients));
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+            updateDashboard();
+            refreshTables();
+        }
+
+        // Patient form submission - FIXED
+        document.getElementById('patient-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get values
+            const name = document.getElementById('patient-name').value;
+            const age = document.getElementById('patient-age').value;
+            const gender = document.getElementById('patient-gender').value;
+            const phone = document.getElementById('patient-phone').value;
+            const address = document.getElementById('patient-address').value;
+            const diagnosis = document.getElementById('patient-diagnosis').value;
+            
+            // Validate
+            if (!name || !age || !phone) {
+                showNotification('Please fill all required fields!', 'error');
+                return;
+            }
+            
+            const newPatient = {
+                id: nextPatientId++,
+                name: name,
+                age: parseInt(age),
+                gender: gender,
+                phone: phone,
+                address: address || 'Not provided',
+                diagnosis: diagnosis || 'Not specified',
+                status: 'Active',
+                regDate: new Date().toLocaleDateString()
+            };
+            
+            patients.push(newPatient);
+            saveData();
+            closeModal('patient-modal');
+            document.getElementById('patient-form').reset();
+            showNotification('✅ Patient added successfully!', 'success');
+        });
+
+        // Appointment form submission
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const patientId = parseInt(document.getElementById('appointment-patient').value);
+            const patient = patients.find(p => p.id === patientId);
+            const doctor = document.getElementById('appointment-doctor').value;
+            const date = document.getElementById('appointment-date').value;
+            const time = document.getElementById('appointment-time').value;
+            
+            if (!patientId || !doctor || !date || !time) {
+                showNotification('Please fill all fields!', 'error');
+                return;
+            }
+            
+            const newAppointment = {
+                id: nextAppointmentId++,
+                patientId: patientId,
+                patientName: patient ? patient.name : 'Unknown',
+                doctor: doctor,
+                date: date,
+                time: time,
+                status: 'Pending'
+            };
+            
+            appointments.push(newAppointment);
+            saveData();
+            closeModal('appointment-modal');
+            document.getElementById('appointment-form').reset();
+            showNotification('✅ Appointment scheduled successfully!', 'success');
+        });
+
+        function completeAppointment(id) {
+            const appointment = appointments.find(a => a.id === id);
+            if (appointment) {
+                appointment.status = 'Completed';
+                saveData();
+                showNotification('Appointment marked as completed!', 'success');
+            }
+        }
+
+        function deletePatient(id) {
+            if (confirm('⚠️ Are you sure you want to discharge this patient?\nThis will also remove all their appointments.')) {
+                patients = patients.filter(p => p.id !== id);
+                appointments = appointments.filter(a => a.patientId !== id);
+                saveData();
+                showNotification('Patient discharged successfully!', 'info');
+            }
+        }
+
+        function generateBill() {
+            const patientId = parseInt(document.getElementById('bill-patient-select').value);
+            const patient = patients.find(p => p.id === patientId);
+            if (!patient) {
+                showNotification('Please select a patient first!', 'error');
+                return;
+            }
+            
+            const today = new Date().toLocaleDateString();
+            const billHTML = `
+                <div style="background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%); padding: 25px; border-radius: 16px; margin-top: 20px; border: 2px solid #667eea30;">
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <h2 style="color: #667eea;">🏥 MEDITRACK PRO</h2>
+                        <p style="color: #64748b;">Clinic Management System</p>
+                        <hr style="margin: 10px 0;">
+                        <h3>INVOICE</h3>
+                    </div>
+                    <p><strong>Patient Name:</strong> ${patient.name}</p>
+                    <p><strong>Patient ID:</strong> ${patient.id}</p>
+                    <p><strong>Date:</strong> ${today}</p>
+                    <hr style="margin: 15px 0;">
+                    <p><strong>Consultation Fee:</strong> $50.00</p>
+                    <p><strong>Service Charge:</strong> $20.00</p>
+                    <p><strong>Tax (10%):</strong> $7.00</p>
+                    <hr style="margin: 15px 0;">
+                    <h3 style="text-align: right; color: #667eea;">Total: $77.00</h3>
+                    <div style="text-align: center; margin-top: 25px;">
+                        <button onclick="window.print()" class="btn btn-primary" style="margin-right: 10px;">
+                            <i class="fas fa-print"></i> Print Bill
+                        </button>
+                        <button onclick="downloadBill()" class="btn btn-success">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <p style="text-align: center; margin-top: 20px; font-size: 0.8rem;">Thank you for choosing us!</p>
+                </div>
+            `;
+            document.getElementById('bill-output').innerHTML = billHTML;
+        }
+
+        function downloadBill() {
+            const billContent = document.getElementById('bill-output').innerHTML;
+            const win = window.open();
+            win.document.write(billContent);
+            win.print();
+            win.close();
+        }
+
+        function updateDashboard() {
+            const activePatients = patients.filter(p => p.status === 'Active').length;
+            const completedAppointments = appointments.filter(a => a.status === 'Completed').length;
+            const pendingAppointments = appointments.filter(a => a.status === 'Pending').length;
+            
+            document.getElementById('stats-grid').innerHTML = `
+                <div class="stat-card"><div class="stat-info"><h3>${patients.length}</h3><p>Total Patients</p></div><div class="stat-icon"><i class="fas fa-users"></i></div></div>
+                <div class="stat-card"><div class="stat-info"><h3>${activePatients}</h3><p>Active Patients</p></div><div class="stat-icon"><i class="fas fa-user-check"></i></div></div>
+                <div class="stat-card"><div class="stat-info"><h3>${completedAppointments}</h3><p>Completed Visits</p></div><div class="stat-icon"><i class="fas fa-check-circle"></i></div></div>
+                <div class="stat-card"><div class="stat-info"><h3>${pendingAppointments}</h3><p>Pending Appointments</p></div><div class="stat-icon"><i class="fas fa-clock"></i></div></div>
+            `;
+            
+            const recentPatients = patients.slice(-5).reverse();
+            const recentHtml = recentPatients.map(p => `
+                <tr><td>${p.id}</td><td>${p.name}</td><td>${p.age}</td><td>${p.phone}</td><td><span class="badge badge-active">${p.status}</span></td></tr>
+            `).join('');
+            document.querySelector('#recent-patients-table tbody').innerHTML = recentHtml || '<tr><td colspan="5">No patients yet</td></tr>';
+        }
+
+        function refreshTables() {
+            const patientsHtml = patients.map(p => `
+                <tr>
+                    <td>${p.id}</td><td>${p.name}</td><td>${p.age}</td><td>${p.gender}</td>
+                    <td>${p.phone}</td><td>${p.diagnosis.substring(0, 30)}</td>
+                    <td><span class="badge badge-active">${p.status}</span></td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deletePatient(${p.id})"><i class="fas fa-trash"></i> Discharge</button></td>
+                </tr>
+            `).join('');
+            document.querySelector('#patients-table tbody').innerHTML = patientsHtml || '<tr><td colspan="8">No patients registered yet. Click "Register New Patient" to add.</td></tr>';
+            
+            const appointmentsHtml = appointments.map(a => `
+                <tr>
+                    <td>${a.id}</td><td>${a.patientName}</td><td>${a.doctor}</td>
+                    <td>${a.date}</td><td>${a.time}</td>
+                    <td><span class="badge ${a.status === 'Completed' ? 'badge-completed' : 'badge-pending'}">${a.status}</span></td>
+                    <td>${a.status === 'Pending' ? `<button class="btn btn-success btn-sm" onclick="completeAppointment(${a.id})"><i class="fas fa-check"></i> Complete</button>` : '<span class="badge badge-completed">✓ Done</span>'}</td>
+                </tr>
+            `).join('');
+            document.querySelector('#appointments-table tbody').innerHTML = appointmentsHtml || '<tr><td colspan="7">No appointments scheduled. Click "Schedule Appointment" to book.</td></tr>';
+            
+            const billOptions = patients.map(p => `<option value="${p.id}">${p.name} (ID: ${p.id}) - ${p.phone}</option>`).join('');
+            document.getElementById('bill-patient-select').innerHTML = '<option value="">-- Select a patient --</option>' + billOptions;
+            
+            const apptOptions = patients.map(p => `<option value="${p.id}">${p.name} (Age: ${p.age})</option>`).join('');
+            document.getElementById('appointment-patient').innerHTML = apptOptions;
+        }
+
+        function showAddPatientModal() {
+            document.getElementById('patient-modal').style.display = 'flex';
+        }
+        
+        function showAddAppointmentModal() {
+            if (patients.length === 0) {
+                showNotification('⚠️ Please add a patient first before scheduling appointments!', 'error');
+                return;
+            }
+            document.getElementById('appointment-modal').style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.innerHTML = message;
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px; padding: 15px 25px;
+                background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+                color: white; border-radius: 12px; z-index: 2000; 
+                animation: slideIn 0.3s ease-out; font-weight: 500;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                const page = this.dataset.page;
+                document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+                document.getElementById(`${page}-page`).style.display = 'block';
+            });
+        });
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        updateDashboard();
+        refreshTables();
+        
+        // Demo data for first-time users
+        if (patients.length === 0) {
+            setTimeout(() => {
+                showNotification('👋 Welcome! Click "Add New Patient" to get started!', 'info');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
